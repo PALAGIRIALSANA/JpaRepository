@@ -50,7 +50,7 @@ public class EmployeeService {
             log.warn(enfe.getMessage());
             throw enfe;
         } catch (Exception e) {
-            log.error("Error while fetching employee by ID {}: {}", id, e.getMessage());
+            log.error("Error while fetching by ID {}: {}", id, e.getMessage());
             throw new RuntimeException("Unable to fetch employee due to internal error");
         }
     }
