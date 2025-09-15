@@ -35,19 +35,19 @@ public class EmployeeController {
         return new ResponseEntity<>(service.getAll(),HttpStatus.OK);
     }
 
-//    @GetMapping("/{id}")
-//    public ResponseEntity<Employee> getById(@PathVariable Long id) {
-//        return new ResponseEntity<>(service.getById(id),HttpStatus.OK);
-//    }
-//
-//    @PutMapping("/{id}")
-//    public ResponseEntity<String> update(@PathVariable Long id,@RequestBody Employee employee) {
-//    	validator.validate(employee);
-//        return  new ResponseEntity<>(service.update(id, employee),HttpStatus.OK);
-//    }
-//
-//    @DeleteMapping("/{id}")
-//    public ResponseEntity<String> delete(@PathVariable Long id) {
-//        return  new ResponseEntity<>(service.delete(id),HttpStatus.OK);
-//    }
+    @GetMapping("/{id}")
+    public ResponseEntity<Employee> getById(@PathVariable Long id) {
+        return new ResponseEntity<>(service.getById(id),HttpStatus.OK);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<String> update(@PathVariable Long id,@RequestBody Employee employee) {
+    	validator.validate(employee);
+        return  new ResponseEntity<>(service.update(id, employee),HttpStatus.OK);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> delete(@PathVariable Long id) {
+        return  new ResponseEntity<>(service.delete(id),HttpStatus.OK);
+    }
 }

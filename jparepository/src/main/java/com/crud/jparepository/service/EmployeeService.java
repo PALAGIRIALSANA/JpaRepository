@@ -40,42 +40,42 @@ public class EmployeeService {
         }
     }
 
-//    public Employee getById(Long id) {
-//        try {
-//            Employee employee = repo.findById(id).orElse(null);
-//            if (employee == null)
-//                throw new EmployNotFoundException("Employee not found " + id);
-//            return employee;
-//        } catch (EmployNotFoundException enfe) {
-//            log.warn(enfe.getMessage());
-//            throw enfe;
-//        } catch (Exception e) {
-//            log.error("Error while fetching employee by ID {}: {}", id, e.getMessage());
-//            throw new RuntimeException("Unable to fetch employee due to internal error");
-//        }
-//    }
-//
-//    public String update(Long id, Employee updated) {
-//        try {
-//            Employee emp = getById(id);
-//            emp.setName(updated.getName());
-//            emp.setDepartment(updated.getDepartment());
-//            repo.save(emp);
-//            return "Employee is successfully updated";
-//        } catch (Exception e) {
-//            log.error("Error while updating employee: {}", e.getMessage());
-//            throw new RuntimeException("Unable to update employee due to internal error");
-//        }
-//    }
-//
-//    public String delete(Long id) {
-//        try {
-//            Employee emp = getById(id);
-//            repo.delete(emp);
-//            return "Employee is successfully deleted";
-//        } catch (Exception e) {
-//            log.error("Error while deleting employee: {}", e.getMessage());
-//            throw new RuntimeException("Unable to delete employee due to internal error");
-//        }
-//    }
+   public Employee getById(Long id) {
+        try {
+            Employee employee = repo.findById(id).orElse(null);
+            if (employee == null)
+                throw new EmployNotFoundException("Employee not found " + id);
+            return employee;
+        } catch (EmployNotFoundException enfe) {
+            log.warn(enfe.getMessage());
+            throw enfe;
+        } catch (Exception e) {
+            log.error("Error while fetching employee by ID {}: {}", id, e.getMessage());
+            throw new RuntimeException("Unable to fetch employee due to internal error");
+        }
+    }
+
+    public String update(Long id, Employee updated) {
+        try {
+            Employee emp = getById(id);
+            emp.setName(updated.getName());
+            emp.setDepartment(updated.getDepartment());
+            repo.save(emp);
+            return "Employee is successfully updated";
+        } catch (Exception e) {
+            log.error("Error while updating employee: {}", e.getMessage());
+            throw new RuntimeException("Unable to update employee due to internal error");
+        }
+    }
+
+    public String delete(Long id) {
+        try {
+            Employee emp = getById(id);
+            repo.delete(emp);
+            return "Employee is successfully deleted";
+        } catch (Exception e) {
+            log.error("Error while deleting employee: {}", e.getMessage());
+            throw new RuntimeException("Unable to delete employee due to internal error");
+        }
+    }
 }

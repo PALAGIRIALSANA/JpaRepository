@@ -37,20 +37,20 @@ class EmployeeTesting {
         ValidationException ex = assertThrows(ValidationException.class, () -> controller.create(emp));
         assertEquals("Name is required", ex.getMessage());
     }
-//    @Test
-//    void testEmployeeNotFound() {
-//        emp = new Employee(100L, "superrr", "sss");
-//        EmployNotFoundException ex = assertThrows(EmployNotFoundException.class, () -> controller.getById(200L));
-//        assertEquals("Employee not found 200", ex.getMessage());
-//    }
-//    
-//    @Test
-//    void testEmployeeNotFound1() {
-//         emp = new Employee(100L, "als", "sss");
-//        EmployNotFoundException ex = assertThrows(EmployNotFoundException.class, () -> controller.delete(200L));
-//        assertEquals("Employee not found 200", ex.getMessage());
-//    }
+    @Test
+    void testEmployeeNotFound() {
+        emp = new Employee(100L, "superrr", "sss");
+        EmployNotFoundException ex = assertThrows(EmployNotFoundException.class, () -> controller.getById(200L));
+        assertEquals("Employee not found 200", ex.getMessage());
+    }
     
+    @Test
+    void testEmployeeNotFound1() {
+         emp = new Employee(100L, "als", "sss");
+        EmployNotFoundException ex = assertThrows(EmployNotFoundException.class, () -> controller.delete(200L));
+        assertEquals("Employee not found 200", ex.getMessage());
+    }
+ 
     @Test
     void testInvalidNameFormat() {
         emp = new Employee(null, "12345", "CSE");
